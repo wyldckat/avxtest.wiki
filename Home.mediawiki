@@ -4,6 +4,10 @@ This wiki page is still preliminary. For details, check the front page of the pr
 
 This page will register the performance achieve with the AMD A10-7850K, sporting 2 DDR3 modules of 8GB each at 2133 MHz.
 
+;Note
+: The use of `mpirun` is merely as a helper application. The `avxtest*` binaries are not running cooperatively.
+
+
 = Runtimes =
 
 These were executed on Ubuntu 15.10 x86_64.
@@ -15,14 +19,20 @@ These were executed on Ubuntu 15.10 x86_64.
    ./avxtest
 
 * x86:
+** Time taken (ms): 38771.457031
+
 * AVX:
+** Time taken (ms): 5620.1640625
 
 ;64-bit:
 
    ./avxtest64
 
-* x86_64:
+* x86_64: 
+** Time taken (ms): 35007.7949999999983
+
 * AVX:
+** Time taken (ms): 11375.2019999999993
 
 
 == 2 cores ==
@@ -58,30 +68,29 @@ These were executed on Ubuntu 15.10 x86_64.
    mpirun -n 4 ./avxtest
 
 * x86:
-** 
-** 
-** 
-** 
+** Time taken (ms): 40336.046875
+** Time taken (ms): 40380.726562
+** Time taken (ms): 40352.101562
+** Time taken (ms): 40398.40625
 
 * AVX:
-** 
-** 
-** 
-** 
+** Time taken (ms): 9202.1962891
+** Time taken (ms): 9115.0634766
+** Time taken (ms): 9115.4482422
+** Time taken (ms): 9178.2919922
 
 ;64-bit:
 
    mpirun -n 4 ./avxtest64
 
 * x86_64:
-** 
-** 
-** 
-** 
+** Time taken (ms): 36870.6850000000049
+** Time taken (ms): 36970.1229999999996
+** Time taken (ms): 37072.8969999999972
+** Time taken (ms): 37073.6549999999988
 
 * AVX:
-** 
-** 
-** 
-** 
-
+** Time taken (ms): 14274.6990000000005
+** Time taken (ms): 14295.7170000000006
+** Time taken (ms): 14362.3040000000001
+** Time taken (ms): 14448.5300000000007
