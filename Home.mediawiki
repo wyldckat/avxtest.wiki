@@ -1,0 +1,87 @@
+= Introduction =
+
+This wiki page is still preliminary. For details, check the front page of the project: https://github.com/wyldckat/avxtest
+
+This page will register the performance achieve with the AMD A10-7850K, sporting 2 DDR3 modules of 8GB each at 2133 MHz.
+
+= Runtimes =
+
+These were executed on Ubuntu 15.10 x86_64.
+
+== 1 core ==
+
+;32-bit:
+
+   ./avxtest
+
+* x86:
+* AVX:
+
+;64-bit:
+
+   ./avxtest64
+
+* x86_64:
+* AVX:
+
+
+== 2 cores ==
+
+;32-bit:
+
+   mpirun -n 2 ./avxtest
+
+* x86:
+** Time taken (ms): 39284.503906
+** Time taken (ms): 39318.621094
+
+* AVX:
+** Time taken (ms): 5788.0839844
+** Time taken (ms): 5784.5478516
+
+;64-bit:
+
+   mpirun -n 2 ./avxtest64
+
+* x86_64:
+** Time taken (ms): 35840.3660000000018
+** Time taken (ms): 35871.1630000000005
+
+* AVX:
+** Time taken (ms): 11422.7570000000014
+** Time taken (ms): 11434.7350000000006
+
+== 4 cores ==
+
+;32-bit:
+
+   mpirun -n 4 ./avxtest
+
+* x86:
+** 
+** 
+** 
+** 
+
+* AVX:
+** 
+** 
+** 
+** 
+
+;64-bit:
+
+   mpirun -n 4 ./avxtest64
+
+* x86_64:
+** 
+** 
+** 
+** 
+
+* AVX:
+** 
+** 
+** 
+** 
+
