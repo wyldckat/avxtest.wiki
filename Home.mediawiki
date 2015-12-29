@@ -2,6 +2,4 @@
 
 For details, check the front page of the project: https://github.com/wyldckat/avxtest
 
-This wiki is meant for keeping track of run-times found with this utility test kit.
-
-In the sidebar you can find the tests performed so far with i.
+This wiki is meant for keeping track of run-times found with this utility test kit. In the sidebar you can find the tests performed so far with it.
