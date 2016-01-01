@@ -130,7 +130,7 @@ These were executed on Ubuntu 15.10 x86_64. Built with the native options:
 | -
 | -
 |-
-|Core frequency (MHz)
+|Core frequency (MHz)  ([http://www.cpu-world.com/CPUs/Bulldozer/AMD-A10-Series%20A10-7850K.html ref])
 |4000
 |3900
 |3700
