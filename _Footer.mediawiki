@@ -1,0 +1,5 @@
+= Disclaimer =
+
+The information provided on this wiki is meant only as a quick reference of results and did not go through a strong peer review nor statistical analysis. The [https://github.com/wyldckat/avxtest source code is open to the public] and has no warranty on whether it works properly or not.
+
+Feel free to run your own tests to get your own results. Quote the content of this wiki page with the respective link to it, if you use these results.
