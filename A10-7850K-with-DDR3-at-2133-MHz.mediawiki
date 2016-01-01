@@ -163,9 +163,10 @@ These were executed on Ubuntu 15.10 x86_64. Built with the native options:
 
 
 = Inferences =
-# The downscale ratio on the x86/x86_64 calculations are within the expectable downscale range, although using the 4 logical cores did give a slight better performance than expected; perhaps the real frequency downscale wasn't fully down to 3700 MHz and possibly was still at 3800 MHz.
+# The downscale ratio on the x86/x86_64 calculations are somewhat within the expectable downscale range, although for 4 logical cores the scale given by <tt>cpufreq-aperf</tt> doesn't seem to correlate as well, possibly because the internal scheduler had to leverage operations between the logical and the real cores.
+#* Had to revise the values based on <tt>cpufreq-aperf</tt>, because the frequency values at [http://www.cpu-world.com/CPUs/Bulldozer/AMD-A10-Series%20A10-7850K.html cpu-world.com] weren't matching up all that well, which could be due to a lot of reasons.
 # Using 2 logical cores and AVX calculations, it worked as expected and within the expectable downscale range.
 # Using 4 logical cores and AVX calculations, isn't a clear picture as to why the performance downscale was so wide.
-#* The AVX 64-bit operated within reason, i.e. 26% loss of performance as compared to using 2 real cores, is within the 50% expectable margin. Or at least is seems failry optimized, since the 4 logical cores are essentially acting as schedulers for the 2 real AVX cores.
+#* The AVX 64-bit operated within reason, i.e. 26% loss of performance as compared to using 2 real cores, is within the 50% expectable margin. Or at least is seems fairly optimized, since the 4 logical cores are essentially acting as schedulers for the 2 real AVX cores.
 #* The AVX 32-bit did not operate within reason. The 63% loss of performance as compared to using 2 real cores, seems to imply that something wasn't properly optimized somewhere, either in the assembly code or in the internal CPU schedulers.
 # For an additional reference, [http://www.cpubenchmark.net/cpu_list.php cpubenchmark.net] gives an index of 5566 to this CPU.
