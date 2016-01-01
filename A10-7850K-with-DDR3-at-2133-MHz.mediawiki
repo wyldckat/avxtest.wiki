@@ -130,15 +130,15 @@ These were executed on Ubuntu 15.10 x86_64. Built with the native options:
 | -
 | -
 |-
-|Core frequency (MHz)  ([http://www.cpu-world.com/CPUs/Bulldozer/AMD-A10-Series%20A10-7850K.html ref])
-|4000
-|3900
-|3700
+|Core frequency (MHz) <br>(<tt>cpufreq-aperf</tt>)
+|3959 (3811 AVX)
+|3885 (3774 AVX)
+|3885 (3663 AVX)
 |-
 |downscale ratio (c1/cx)
 |1
-|1.0256
-|1.0811
+|1.0190 (1.0098 AVX)
+|1.0190 (1.0404 AVX)
 |-
 |x86
 |1
