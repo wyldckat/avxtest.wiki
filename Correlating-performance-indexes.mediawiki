@@ -52,3 +52,13 @@ These results compare only the summary results achieved with each CPU. The core 
 | -
 | -
 |}
+
+== Correlating Lithography and AMD vs Intel ==
+
+The following calculations A10 7850K predicted scale down to 22nm:
+* 22/28 = 0.7857142857
+* 3959*0.7857142857 = 3110.6 MHz at 22 nm
+* Scaling up from the estimated to 3585 MHz for comparing with Intel i5-3470 => 3585/3110.6 = 1.152
+* 35007.795/1.152 = 30388.711 ms
+
+Which compared to the 26580 ms that the Intel i5-3470 has gotten, it seems like there is either a large architecture difference or the GCC 5.2.1 that comes with Ubuntu 15.10 isn't optimized for the AMD A10 7850K.
