@@ -2,8 +2,9 @@
 
 This page registers the performance achieved with the AMD A10-7850K, sporting 2 DDR3 modules of 8GB each at 2133 MHz.
 
-;Note
+;Notes
 : The use of <tt>mpirun</tt> is merely as a helper application. The <tt>avxtest*</tt> binaries are not running cooperatively.
+: Keep in mind that these results are not statistically balanced, since they are the result after a single run.
 
 
 = Runtimes =
@@ -104,22 +105,22 @@ These were executed on Ubuntu 15.10 x86_64. Built with the native options:
 ! 2 cores (std-dev)
 ! 4 cores (std-dev)
 |-
-|x86
+|x86 (ms)
 |38771.457
 |39301.5625 (24.124)
 |40366.82031225 (28.016)
 |-
-|x86_64
+|x86_64 (ms)
 |35007.795
 |35855.7645 (21.777)
 |36996.84 (97.150)
 |-
-|AVX float
+|AVX float (ms)
 |5620.164
 |5786.315918 (2.500)
 |9152.750000025 (44.381)
 |-
-|AVX double
+|AVX double (ms)
 |11375.202
 |11428.746 (8.470)
 |14345.3125 (78.291)
