@@ -170,3 +170,6 @@ These were executed on Ubuntu 15.10 x86_64. Built with the native options:
 #* The AVX 64-bit operated within reason, i.e. 26% loss of performance as compared to using 2 real cores, is within the 50% expectable margin. Or at least is seems fairly optimized, since the 4 logical cores are essentially acting as schedulers for the 2 real AVX cores.
 #* The AVX 32-bit did not operate within reason. The 63% loss of performance as compared to using 2 real cores, seems to imply that something wasn't properly optimized somewhere, either in the assembly code or in the internal CPU schedulers.
 # For an additional reference, [http://www.cpubenchmark.net/cpu_list.php cpubenchmark.net] gives an index of 5566 to this CPU.
+
+== Addendum ==
+Tested building it with a custom GCC 5.3.0, to see if it was a problem with the compiler and there were no substantial performance improvements.
