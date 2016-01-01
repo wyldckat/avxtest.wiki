@@ -1,0 +1,49 @@
+= Introduction =
+
+This page aims to gather the main details from the sibling pages, for comparing with the performance indexes that [http://www.cpubenchmark.net/cpu_list.php cpubenchmark.net] gives us. In addition, the objective is to gather this information in a way that allows us to predict the performance of other CPUs.
+
+= x86_64 Performances vs Frequency vs Lithography =
+
+These results compare only the summary results achieved with each CPU. The core count is taken into account
+
+{|
+! style="text-align:left;" | CPU model
+! Lithography (nm)
+! Real core count <br> (Logical count)
+! 1 core performance (ms)
+! 1 core Frequency (MHz)
+! All real cores <br> performance (std-dev) (ms)
+! All real cores <br> frequency (MHz)
+! All logical cores <br> performance (std-dev) (ms)
+! All logical cores <br> frequency (MHz)
+|-
+|AMD A10 7850K
+|28
+|2 (4)
+|35007.795
+|4000
+|35855.7645 (21.777)
+|3900
+|36996.84 (97.150)
+|3700 (or 3800?)
+|-
+|Intel i5 3470
+|22
+|4 (4)
+|26580
+|3600
+|28110 (29.439) 
+|3400
+| -
+| -
+|-
+|Intel E5 2680v2
+|22
+|10 (20)
+|26770
+|3600
+|30806 (25.033)
+|3100
+| -
+| -
+|}
