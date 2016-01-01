@@ -130,15 +130,15 @@ These were executed on CentOS 6.6 x86_64, using a custom build of GCC 4.8.1. Bui
 | -
 | -
 |-
-|Core frequency (MHz) ([http://www.cpu-world.com/CPUs/Core_i5/Intel-Core%20i5-3470.html ref])
-|3600
-|3600
-|3400
+|Core frequency (MHz) ([ ref])
+|3585
+|3585
+|3393
 |-
 |downscale ratio (c1/cx)
 |1
 |1
-|1.0588
+|1.0566
 |-
 |x86
 |1
@@ -163,5 +163,8 @@ These were executed on CentOS 6.6 x86_64, using a custom build of GCC 4.8.1. Bui
 
 = Inferences =
 # The downscale ratio on the x86/x86_64 calculations are all exactly within the expectable downscale range, given that some slight measurement errors can always occur and the process scheduler can also interfere a bit, since CPU affinity wasn't used.
+#* Note: the frequencies were revised with <tt>cpufreq-aperf</tt>, to compare with the ones at [http://www.cpu-world.com/CPUs/Core_i5/Intel-Core%20i5-3470.html cpu-world.com]. Curious details:
+#** When using 2 cores, the other 2 cores were prone to working on a close frequency range, usually above 3000 MHz.
+#** Using AVX or not resulted in the same frequencies.
 # These results give a clear notion that this CPU uses ''pure'' 4 cores, devoid of any HyperThreading features or similar logical cores strategy.
 # For an additional reference, [http://www.cpubenchmark.net/cpu_list.php cpubenchmark.net] gives an index of 6566 to this CPU.
