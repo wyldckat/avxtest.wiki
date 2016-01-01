@@ -130,7 +130,7 @@ These were executed on CentOS 6.6 x86_64, using a custom build of GCC 4.8.1. Bui
 | -
 | -
 |-
-|Core frequency (MHz)
+|Core frequency (MHz) ([http://www.cpu-world.com/CPUs/Core_i5/Intel-Core%20i5-3470.html ref])
 |3600
 |3600
 |3400
