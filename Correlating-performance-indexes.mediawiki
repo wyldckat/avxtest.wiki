@@ -2,6 +2,11 @@
 
 This page aims to gather the main details from the sibling pages, for comparing with the performance indexes that [http://www.cpubenchmark.net/cpu_list.php cpubenchmark.net] gives us. In addition, the objective is to gather this information in a way that allows us to predict the performance of other CPUs.
 
+;Notes:
+: Keep in mind that these results are not statistically balanced, since they are the result after a single run.
+: Most of the machines on this list are part of [http://www.bluecape.com.pt blueCAPE's IT pool].
+
+
 = x86_64 Performances vs Frequency vs Lithography =
 
 These results compare only the summary results achieved with each CPU. The core count is taken into account
@@ -17,7 +22,7 @@ These results compare only the summary results achieved with each CPU. The core 
 ! All logical cores <br> performance (std-dev) (ms)
 ! All logical cores <br> frequency (MHz)
 |-
-|AMD A10 7850K
+|[[A10-7850K-with-DDR3-at-2133-MHz#Summary|AMD A10 7850K]]
 |28
 |2 (4)
 |35007.795
@@ -27,7 +32,7 @@ These results compare only the summary results achieved with each CPU. The core 
 |36996.84 (97.150)
 |3700 (or 3800?)
 |-
-|Intel i5 3470
+|[[i5-3470-with-DDR3-at-1600-MHz#Summary|Intel i5 3470]]
 |22
 |4 (4)
 |26580
@@ -37,7 +42,7 @@ These results compare only the summary results achieved with each CPU. The core 
 | -
 | -
 |-
-|Intel E5 2680v2
+|[[E5-2680v2-with-DDR3-1600--MHz#Summary|Intel E5 2680v2]]
 |22
 |10 (20)
 |26770
