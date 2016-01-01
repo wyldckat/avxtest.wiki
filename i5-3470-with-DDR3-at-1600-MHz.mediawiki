@@ -160,3 +160,8 @@ These were executed on CentOS 6.6 x86_64, using a custom build of GCC 4.8.1. Bui
 |1.0129
 |1.0606
 |}
+
+= Inferences =
+# The downscale ratio on the x86/x86_64 calculations are all exactly within the expectable downscale range, given that some slight measurement errors can always occur and the process scheduler can also interfer a bit, since CPU afinity wasn't used.
+# These results give a clear notion that this CPU uses ''pure'' 4 cores, devoid of any HyperThreading features or similar logical cores strategy.
+# For an additional reference, [http://www.cpubenchmark.net/cpu_list.php cpubenchmark.net] gives an index of 6566 to this CPU.
