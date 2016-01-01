@@ -26,19 +26,19 @@ These results compare only the summary results achieved with each CPU. The core 
 |28
 |2 (4)
 |35007.795
-|4000
+|3959
 |35855.7645 (21.777)
-|3900
+|3885
 |36996.84 (97.150)
-|3700 (or 3800?)
+|3885
 |-
 |[[i5-3470-with-DDR3-at-1600-MHz#Summary|Intel i5 3470]]
 |22
 |4 (4)
 |26580
-|3600
+|3585
 |28110 (29.439) 
-|3400
+|3393
 | -
 | -
 |-
@@ -46,9 +46,9 @@ These results compare only the summary results achieved with each CPU. The core 
 |22
 |10 (20)
 |26770
-|3600
+|3585
 |30806 (25.033)
-|3100
+|3081
 | -
 | -
 |}
