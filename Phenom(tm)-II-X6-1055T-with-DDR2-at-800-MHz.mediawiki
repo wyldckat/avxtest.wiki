@@ -1,10 +1,3 @@
-= ONGOING=
-'''This page is still being worked on!!'''
-
-
-
-
-
 = Introduction =
 
 This page registers the performance achieved with the Phenom(tm) II X6 1055T, sporting 3 DDR2 modules of 2GB each at 800 MHz, therefore the memory communication is not fully balanced when it needs to go over the 4GB memory space.
@@ -47,8 +40,8 @@ These were executed on Ubuntu 15.10 x86_64. Built with the native options:
    mpirun -n 2 ./avxtest
 
 * x86:
-Time taken (ms): 45845.625
-Time taken (ms): 45854.257812
+** Time taken (ms): 45845.625
+** Time taken (ms): 45854.257812
 
 
 ;64-bit:
@@ -56,8 +49,8 @@ Time taken (ms): 45854.257812
    mpirun -n 2 ./avxtest64
 
 * x86_64:
-Time taken (ms): 50057.1729999999952
-Time taken (ms): 50067.948000000004
+** Time taken (ms): 50057.1729999999952
+** Time taken (ms): 50067.948000000004
 
 
 == 3 cores ==
@@ -67,9 +60,9 @@ Time taken (ms): 50067.948000000004
    mpirun -n 3 ./avxtest
 
 * x86:
-Time taken (ms): 45918.0625
-Time taken (ms): 45921.03125
-Time taken (ms): 45935.003906
+** Time taken (ms): 45918.0625
+** Time taken (ms): 45921.03125
+** Time taken (ms): 45935.003906
 
 
 ;64-bit:
@@ -77,9 +70,9 @@ Time taken (ms): 45935.003906
    mpirun -n 3 ./avxtest64
 
 * x86_64:
-Time taken (ms): 49901.1229999999996
-Time taken (ms): 49910.5649999999951
-Time taken (ms): 49916.336000000003
+** Time taken (ms): 49901.1229999999996
+** Time taken (ms): 49910.5649999999951
+** Time taken (ms): 49916.336000000003
 
 
 == 4 cores ==
@@ -89,66 +82,72 @@ Time taken (ms): 49916.336000000003
    mpirun -n 4 ./avxtest
 
 * x86:
-Time taken (ms): 53917.832031
-Time taken (ms): 53921.621094
-Time taken (ms): 53919.816406
-Time taken (ms): 53932.902344
+** Time taken (ms): 53917.832031
+** Time taken (ms): 53921.621094
+** Time taken (ms): 53919.816406
+** Time taken (ms): 53932.902344
 
 ;64-bit:
 
    mpirun -n 4 ./avxtest64
 
 * x86_64:
-** Time taken (ms): 
-** Time taken (ms): 
-** Time taken (ms): 
-** Time taken (ms): 
+** Time taken (ms): 58558.8410000000003
+** Time taken (ms): 58564.6920000000027
+** Time taken (ms): 58570.1010000000024
+** Time taken (ms): 58585.8429999999935
 
 
-== 4 cores ==
+== 5 cores ==
 
 ;32-bit:
 
-   mpirun -n 4 ./avxtest
+   mpirun -n 5 ./avxtest
 
 * x86:
-** Time taken (ms): 
-** Time taken (ms): 
-** Time taken (ms): 
-** Time taken (ms): 
+** Time taken (ms): 53916.703125
+** Time taken (ms): 53914.632812
+** Time taken (ms): 53919.515625
+** Time taken (ms): 53919.632812
+** Time taken (ms): 53961.320312
 
 ;64-bit:
 
-   mpirun -n 4 ./avxtest64
+   mpirun -n 5 ./avxtest64
 
 * x86_64:
-** Time taken (ms): 
-** Time taken (ms): 
-** Time taken (ms): 
-** Time taken (ms): 
+** Time taken (ms): 58566.6169999999984
+** Time taken (ms): 58571.510000000002
+** Time taken (ms): 58570.7880000000005
+** Time taken (ms): 58583.7589999999982
+** Time taken (ms): 58606.153999999995
 
 
-== 4 cores ==
+== 6 cores ==
 
 ;32-bit:
 
-   mpirun -n 4 ./avxtest
+   mpirun -n 6 ./avxtest
 
 * x86:
-** Time taken (ms): 
-** Time taken (ms): 
-** Time taken (ms): 
-** Time taken (ms): 
+** Time taken (ms): 53921.898438
+** Time taken (ms): 53920.195312
+** Time taken (ms): 53931.277344
+** Time taken (ms): 53915.027344
+** Time taken (ms): 53945.042969
+** Time taken (ms): 53911.898438
 
 ;64-bit:
 
-   mpirun -n 4 ./avxtest64
+   mpirun -n 6 ./avxtest64
 
 * x86_64:
-** Time taken (ms): 
-** Time taken (ms): 
-** Time taken (ms): 
-** Time taken (ms): 
+** Time taken (ms): 58566.0869999999995
+** Time taken (ms): 58569.5670000000027
+** Time taken (ms): 58591.1010000000024
+** Time taken (ms): 58580.5239999999976
+** Time taken (ms): 58568.7870000000039
+** Time taken (ms): 58564.2750000000015
 
 
 == Summary ==
@@ -157,62 +156,66 @@ Time taken (ms): 53932.902344
 ! style="text-align:left;" | Architecture/Mode
 ! 1 core
 ! 2 cores (std-dev)
+! 3 cores (std-dev)
 ! 4 cores (std-dev)
+! 5 cores (std-dev)
+! 6 cores (std-dev)
 |-
 |x86 (ms)
-|38771.457
-|39301.5625 (24.124)
-|40366.82031225 (28.016)
+|
+|
+|
+|
+|
+|
 |-
 |x86_64 (ms)
-|35007.795
-|35855.7645 (21.777)
-|36996.84 (97.150)
+|
+|
+|
+|
+|
+|
 |-
-|AVX float (ms)
-|5620.164
-|5786.315918 (2.500)
-|9152.750000025 (44.381)
-|-
-|AVX double (ms)
-|11375.202
-|11428.746 (8.470)
-|14345.3125 (78.291)
-|-
+| -
+| -
+| -
 | -
 | -
 | -
 | -
 |-
 |Core frequency (MHz) <br>(<tt>cpufreq-aperf</tt>)
-|3959 (3811 AVX)
-|3885 (3774 AVX)
-|3885 (3663 AVX)
+|
+|
+|
+|
+|
+|
 |-
 |downscale ratio (c1/cx)
 |1
-|1.0190 (1.0098 AVX)
-|1.0190 (1.0404 AVX)
+|
+|
+|
+|
+|
 |-
 |x86
 |1
-|1.0137
-|1.0411
+|
+|
+|
+|
+|
 |-
 |x86_64
 |1
-|1.0242223053
-|1.0568172031
-|-
-|AVX float
-|1
-|1.0295635355
-|1.6285556792
-|-
-|AVX double
-|1
-|1.0047070812
-|1.2611039786
+|
+|
+|
+|
+|
 |}
 
 
