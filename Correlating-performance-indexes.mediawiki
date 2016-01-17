@@ -51,7 +51,18 @@ These results compare only the summary results achieved with each CPU. The core 
 |3081
 | -
 | -
+|-
+|[[Phenom(tm)-II-X6-1055T-with-DDR2-at-800-MHz#Summary|Phenom(tm) II X6 1055T]]
+|45
+|6 (6)
+|49884.33
+|3276
+|58573.39 (10.36)
+|2772
+| -
+| -
 |}
+
 
 == Correlating Lithography and AMD vs Intel ==
 
@@ -62,3 +73,61 @@ The following calculations A10 7850K predicted scale down to 22nm:
 * 35007.795/1.152 = 30388.711 ms
 
 Which compared to the 26580 ms that the Intel i5-3470 has gotten, it seems like there is either a large architecture difference or the GCC 5.2.1 that comes with Ubuntu 15.10 isn't optimized for the AMD A10 7850K.
+
+
+== Phenom(tm) II X6 1055T vs A10-7850K ==
+
+This aims to complement some of the tests done at [https://github.com/wyldckat/wyldckat.github.io/wiki/Testing-AMD-1055T-versus-A10-7850K]. Essentially, if we compare 1 to 1 and 6 to 4 cores, what is the performance versus the estimated performance.
+
+
+{|
+! style="text-align:left;" | CPU model
+! Lithography (nm)
+! Real core count <br> (Logical count)
+! 1 core performance (ms)
+! 1 core Frequency (MHz)
+! All real cores <br> performance (ms) <br> ''versus'' <br> total time / core count
+! All real cores <br> frequency (MHz)
+! All logical cores <br> performance (ms) <br> ''versus'' <br> total time / core count
+! All logical cores <br> frequency (MHz)
+|-
+|[[A10-7850K-with-DDR3-at-2133-MHz#Summary|AMD A10 7850K]]
+|28
+|2 (4)
+|35007.795
+|3959
+|35855.76 <br> 17927.88
+|3885
+|36996.84 <br> 9249.21
+|3885
+|-
+|[[Phenom(tm)-II-X6-1055T-with-DDR2-at-800-MHz#Summary|Phenom(tm) II X6 1055T]]
+|45
+|6 (6)
+|49884.33
+|3276
+|58573.39 <br> 9762.23
+|2772
+| -
+| -
+|}
+
+So, if we scale down the frequency values for the 1055T in the same proportion as the lithography, we get:
+* 3276 (MHz) * 28 (nm) / 45 (nm) = 2038.4 (MHz)
+* 2772 (MHz) * 28 (nm) / 45 (nm) = 1724.8 (MHz)
+
+Which equates to a performance ratio between the 1055T and the A10-7850K of:
+* 1 core: 3959 (MHz) / 2038.4 (MHz) = 1.94
+* all cores cumulative speed: (4*3885 = 15540) (MHz) / (6*1724.8 = 10348.8) (MHz) = 1.50
+
+When comparing to the actual performance values we got:
+* 1 core: 49884.33 (ms) / 35007.795 (ms) = 1.425
+* all cores cumulative: 9762.23 (ms) / 9249.21 (ms) = 1.055
+
+When comparing the 2 versus 4 cores in the A10-7850K:
+* 17927.88 (ms) / 9249.21 (ms) = 1.94
+
+The conclusion is still similar to the one available at [https://github.com/wyldckat/wyldckat.github.io/wiki/Testing-AMD-1055T-versus-A10-7850K]:
+* The lithography scaling is not direct, although the single core performance real scaling is on-par to the theoretical scaling for total cumulative potential power (rounded values, versus the 1.5 we got from the measures with <tt>cpufreq-aperf</tt>): 14800 (MHz) / 10452 (MHz) ~= 1.42 
+* The index values from [http://www.cpubenchmark.net/cpu_list.php] give us an indication that the A10-7850K is roughly 1.10x the speed of the 1055T... but we got only 1.05 for these tests.
+* Using 2 versus 4 cores in the A10-7850K got us a 1.94 scale of performance, which seems to point out that there was a near linear scaling for the doubling of core counts. Problem is that this doesn't match up all that well to all of the other estimates. ''I still need to think a bit better about this detail...''
