@@ -22,20 +22,20 @@ These were executed on CentOS 6.6 x86_64, using a custom build of GCC 4.8.1. Bui
    ./avxtest
 
 * x86:
-** Time taken (ms): 
+** Time taken (ms): 33170.0
 
 * AVX:
-** Time taken (ms): 
+** Time taken (ms): 2800.0
 
 ;64-bit:
 
    ./avxtest64
 
 * x86_64: 
-** Time taken (ms): 
+** Time taken (ms): 33200.0
 
 * AVX:
-** Time taken (ms): 
+** Time taken (ms): 5630.0
 
 
 == 2 cores ==
@@ -45,100 +45,102 @@ These were executed on CentOS 6.6 x86_64, using a custom build of GCC 4.8.1. Bui
    mpirun -n 2 ./avxtest
 
 * x86:
-** Time taken (ms): 
-** Time taken (ms): 
+** Time taken (ms): 34170.0
+** Time taken (ms): 34190.0
 
 * AVX:
-** Time taken (ms): 
-** Time taken (ms): 
+** Time taken (ms): 2900.0
+** Time taken (ms): 2890.0
 
 ;64-bit:
 
    mpirun -n 2 ./avxtest64
 
-* x86_64:
-** Time taken (ms): 
-** Time taken (ms): 
+* x86_64: 
+** Time taken (ms): 34190.0
+** Time taken (ms): 34220.0
 
 * AVX:
-** Time taken (ms): 
-** Time taken (ms): 
+** Time taken (ms): 5800.0
+** Time taken (ms): 5790.0
+
 
 == 4 cores ==
 
 ;32-bit:
 
-   mpirun -n 4 ./avxtest | grep "Time taken (ms): " | sed 's=^Time=** Time='
+   mpirun -n 4 ./avxtest
 
 * x86:
-** Time taken (ms): 
-** Time taken (ms): 
-** Time taken (ms): 
-** Time taken (ms): 
+** Time taken (ms): 33900.0
+** Time taken (ms): 33930.0
+** Time taken (ms): 34240.0
+** Time taken (ms): 34250.0
 
 * AVX:
-** Time taken (ms): 
-** Time taken (ms): 
-** Time taken (ms): 
-** Time taken (ms): 
+** Time taken (ms): 2870.0
+** Time taken (ms): 2860.0
+** Time taken (ms): 2880.0
+** Time taken (ms): 2880.0
 
 ;64-bit:
 
-   mpirun -n 4 ./avxtest64 | grep "Time taken (ms): " | sed 's=^Time=** Time=' 
+   mpirun -n 4 ./avxtest64
 
-* x86_64:
-** Time taken (ms): 
-** Time taken (ms): 
-** Time taken (ms): 
-** Time taken (ms): 
+* x86_64: 
+** Time taken (ms): 33940.0
+** Time taken (ms): 33960.0
+** Time taken (ms): 33980.0
+** Time taken (ms): 33980.0
 
 * AVX:
-** Time taken (ms): 
-** Time taken (ms): 
-** Time taken (ms): 
-** Time taken (ms): 
+** Time taken (ms): 5680.0
+** Time taken (ms): 5730.0
+** Time taken (ms): 5730.0
+** Time taken (ms): 5750.0
+
 
 == 6 cores ==
 
 ;32-bit:
 
-   mpirun -n 6 ./avxtest | grep "Time taken (ms): " | sed 's=^Time=** Time='
+   mpirun -n 6 ./avxtest
 
 * x86:
-** Time taken (ms): 
-** Time taken (ms): 
-** Time taken (ms): 
-** Time taken (ms): 
-** Time taken (ms): 
-** Time taken (ms): 
+** Time taken (ms): 33900.0
+** Time taken (ms): 33900.0
+** Time taken (ms): 33900.0
+** Time taken (ms): 33920.0
+** Time taken (ms): 33910.0
+** Time taken (ms): 34140.0
 
 * AVX:
-** Time taken (ms): 
-** Time taken (ms): 
-** Time taken (ms): 
-** Time taken (ms): 
-** Time taken (ms): 
-** Time taken (ms): 
+** Time taken (ms): 2870.0
+** Time taken (ms): 2860.0
+** Time taken (ms): 2870.0
+** Time taken (ms): 2860.0
+** Time taken (ms): 2870.0
+** Time taken (ms): 2860.0
 
 ;64-bit:
 
-   mpirun -n 6 ./avxtest64 | grep "Time taken (ms): " | sed 's=^Time=** Time=' 
+   mpirun -n 6 ./avxtest64
 
-* x86_64:
-** Time taken (ms): 
-** Time taken (ms): 
-** Time taken (ms): 
-** Time taken (ms): 
-** Time taken (ms): 
-** Time taken (ms): 
+* x86_64: 
+** Time taken (ms): 33900.0
+** Time taken (ms): 33950.0
+** Time taken (ms): 33960.0
+** Time taken (ms): 33970.0
+** Time taken (ms): 33910.0
+** Time taken (ms): 34190.0
 
 * AVX:
-** Time taken (ms): 
-** Time taken (ms): 
-** Time taken (ms): 
-** Time taken (ms): 
-** Time taken (ms): 
-** Time taken (ms): 
+** Time taken (ms): 5690.0
+** Time taken (ms): 5720.0
+** Time taken (ms): 5670.0
+** Time taken (ms): 5680.0
+** Time taken (ms): 5710.0
+** Time taken (ms): 5730.0
 
 
 == Summary ==
@@ -151,69 +153,70 @@ These were executed on CentOS 6.6 x86_64, using a custom build of GCC 4.8.1. Bui
 ! 6 cores (std-dev)
 |-
 |x86 (ms)
-|
-|
-|
-|
+|33170.0
+|34180.0 (10.0)
+|34080.0 (165.378354085)
+|33945.0 (87.5119039522)
 |-
 |x86_64 (ms)
-|
-|
-|
-|
+|33200.0
+|34205.0 (15.0)
+|33965.0 (16.5831239518)
+|33980.0 (97.2967967955)
 |-
 |AVX float (ms)
-|
-|
-|
-|
+|2800.0
+|2895.0 (5.0)
+|2872.5 (8.29156197589)
+|2865.0 (5.0)
 |-
 |AVX double (ms)
-|
-|
-|
-|
+|5630.0
+|5795.0 (5.0)
+|5722.5 (25.860201082)
+|5700.0 (21.6024689947)
 |-
+| -
 | -
 | -
 | -
 | -
 |-
 |Core frequency (MHz) <br>(<tt>cpufreq-aperf</tt>)
-|
-|
-|
-|
+| 3676 (3571 AVX)
+| 3606 (3501 AVX)
+| 3571 (3466~3501 AVX)
+| 3571 (3466~3501 AVX)
 |-
 |downscale ratio (c1/cx)
-|1
-|
-|
-|
+|1 (1.0294)
+|1.0194 (1.0500)
+|1.0294 (1.0606~1.0500)
+|1.0294 (1.0606~1.0500)
 |-
 |x86
 |1
-|
-|
-|
+|1.03044920109
+|1.0274344287
+|1.02336448598
 |-
 |x86_64
 |1
-|
-|
-|
+|1.03027108434
+|1.02304216867
+|1.0234939759
 |-
 |AVX float
 |1
-|
-|
-|
+|1.03392857143
+|1.02589285714
+|1.02321428571
 |-
 |AVX double
 |1
-|
-|
-|
+|1.02930728242
+|1.01642984014
+|1.01243339254
 |}
 
 = Inferences =
