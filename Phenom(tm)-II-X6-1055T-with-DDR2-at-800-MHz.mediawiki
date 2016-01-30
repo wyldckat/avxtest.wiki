@@ -3,7 +3,7 @@
 This page registers the performance achieved with the Phenom(tm) II X6 1055T, sporting 3 DDR2 modules of 2GB each at 800 MHz, therefore the memory communication is not fully balanced when it needs to go over the 4GB memory space.
 
 ;Notes
-: The use of <tt>mpirun</tt> is merely as a helper application. The <tt>avxtest*</tt> binaries are not running cooperatively.
+: The use of <tt>mpirun</tt> is merely as a helper application. The <tt>noavxtest*</tt> binaries are not running cooperatively.
 : Keep in mind that these results are not statistically balanced, since they are the result after a single run.
 : AVX code was commented out, because this CPU does not have the AVX feature :(
 
@@ -12,14 +12,14 @@ This page registers the performance achieved with the Phenom(tm) II X6 1055T, sp
 
 These were executed on Ubuntu 15.10 x86_64. Built with the native options:
 
-    g++ -O3 -march=native avxtest.cpp -o avxtest
-    g++ -O3 -march=native avxtest64.cpp -o avxtest64
+    g++ -O3 -march=native noavxtest.cpp -o noavxtest
+    g++ -O3 -march=native noavxtest64.cpp -o noavxtest64
 
 == 1 core ==
 
 ;32-bit:
 
-   ./avxtest
+   ./noavxtest
 
 * x86:
 ** Time taken (ms): 45832.847656
@@ -27,7 +27,7 @@ These were executed on Ubuntu 15.10 x86_64. Built with the native options:
 
 ;64-bit:
 
-   ./avxtest64
+   ./noavxtest64
 
 * x86_64: 
 ** Time taken (ms): 49884.3320000000022
@@ -37,7 +37,7 @@ These were executed on Ubuntu 15.10 x86_64. Built with the native options:
 
 ;32-bit:
 
-   mpirun -n 2 ./avxtest
+   mpirun -n 2 ./noavxtest
 
 * x86:
 ** Time taken (ms): 45845.625
@@ -46,7 +46,7 @@ These were executed on Ubuntu 15.10 x86_64. Built with the native options:
 
 ;64-bit:
 
-   mpirun -n 2 ./avxtest64
+   mpirun -n 2 ./noavxtest64
 
 * x86_64:
 ** Time taken (ms): 50057.1729999999952
@@ -57,7 +57,7 @@ These were executed on Ubuntu 15.10 x86_64. Built with the native options:
 
 ;32-bit:
 
-   mpirun -n 3 ./avxtest
+   mpirun -n 3 ./noavxtest
 
 * x86:
 ** Time taken (ms): 45918.0625
@@ -67,7 +67,7 @@ These were executed on Ubuntu 15.10 x86_64. Built with the native options:
 
 ;64-bit:
 
-   mpirun -n 3 ./avxtest64
+   mpirun -n 3 ./noavxtest64
 
 * x86_64:
 ** Time taken (ms): 49901.1229999999996
@@ -79,7 +79,7 @@ These were executed on Ubuntu 15.10 x86_64. Built with the native options:
 
 ;32-bit:
 
-   mpirun -n 4 ./avxtest
+   mpirun -n 4 ./noavxtest
 
 * x86:
 ** Time taken (ms): 53917.832031
@@ -89,7 +89,7 @@ These were executed on Ubuntu 15.10 x86_64. Built with the native options:
 
 ;64-bit:
 
-   mpirun -n 4 ./avxtest64
+   mpirun -n 4 ./noavxtest64
 
 * x86_64:
 ** Time taken (ms): 58558.8410000000003
@@ -102,7 +102,7 @@ These were executed on Ubuntu 15.10 x86_64. Built with the native options:
 
 ;32-bit:
 
-   mpirun -n 5 ./avxtest
+   mpirun -n 5 ./noavxtest
 
 * x86:
 ** Time taken (ms): 53916.703125
@@ -113,7 +113,7 @@ These were executed on Ubuntu 15.10 x86_64. Built with the native options:
 
 ;64-bit:
 
-   mpirun -n 5 ./avxtest64
+   mpirun -n 5 ./noavxtest64
 
 * x86_64:
 ** Time taken (ms): 58566.6169999999984
@@ -127,7 +127,7 @@ These were executed on Ubuntu 15.10 x86_64. Built with the native options:
 
 ;32-bit:
 
-   mpirun -n 6 ./avxtest
+   mpirun -n 6 ./noavxtest
 
 * x86:
 ** Time taken (ms): 53921.898438
@@ -139,7 +139,7 @@ These were executed on Ubuntu 15.10 x86_64. Built with the native options:
 
 ;64-bit:
 
-   mpirun -n 6 ./avxtest64
+   mpirun -n 6 ./noavxtest64
 
 * x86_64:
 ** Time taken (ms): 58566.0869999999995
