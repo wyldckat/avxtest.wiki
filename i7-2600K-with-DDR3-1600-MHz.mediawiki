@@ -10,10 +10,11 @@ This page registers the performance achieved with the Intel i7-2600K (stock cloc
 
 = Runtimes =
 
-These were executed on CentOS 6.5 x86_64, using GCC 4.8.4. Built with the native options:
+These were executed on CentOS 6.5 x86_64, using a custom build of GCC 4.8.4. Built with the native options:
 
     g++ -O3 -march=native avxtest.cpp -o avxtest
     g++ -O3 -march=native avxtest64.cpp -o avxtest64
+
 
 == 1 core ==
 
