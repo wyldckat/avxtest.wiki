@@ -5,6 +5,7 @@ This page registers the performance achieved with the Intel i5-6600, sporting 2 
 ;Notes
 : The use of <tt>mpirun</tt> is merely as a helper application. The <tt>avxtest*</tt> binaries are not running cooperatively.
 : Keep in mind that these results are not statistically balanced, since they are the result after a single run.
+: This is the first machine we've managed to get results on Windows, thanks to [https://msys2.github.io MSYS2].
 
 
 = Runtimes on CentOS 6.7 x86_64 =
@@ -393,5 +394,13 @@ These were executed on MSYS2 x86_64, using MinGW64 and MSYS2's GCC 5.3.0. Built 
 
 = Inferences =
 
-'''TODO'''
-
+# On Windows 7, for whatever reason, it was not possible to achieve the 3900 MHz when using a single core, it got stuck on 3800 MHz, which explains the slower result on Windows with 1 core.
+#* The same occurred when stressing 2 cores, namely it ran 100MHz slower on Windows.
+#* The specific reason was not further investigated. It's possible that the drivers for this CPU installed on our machine were outdated.
+# Given the core speed scale-up discrepancy, only when using 4 cores did the results match up between Windows and Linux.
+#* The timings when using the 4 cores is comparable and are within reason of probability of them reporting to the same performance indexes. In other words, the differences are within the expectable margin of error.
+# The downscale ratio on the x86/x86_64 calculations are all exactly within the expectable downscale range, given that some slight measurement errors can always occur and the process scheduler can also interfere a bit, since CPU affinity wasn't used.
+#* Note: the frequencies were gotten with <tt>cpufreq-aperf</tt> on CentOS and with CPU-Z on Windows 7, to compare with the ones at [http://www.cpu-world.com/CPUs/Core_i5/Intel-Core%20i5-6600.html cpu-world.com]. They seem to match up, at least on Linux, as noted in the first point on this list.
+# These results give a clear notion that this CPU uses ''pure'' 4 cores, devoid of any HyperThreading features or similar logical cores strategy.
+#* Furthermore, it uses 3.6GHz and not 3.3 GHz for 4 cores, which likely means that the stock speed is indexed to the HT-enabled CPUs of the same i5-6600* category.
+# For an additional reference, [http://www.cpubenchmark.net/cpu_list.php cpubenchmark.net] gives an index of 7539 to this CPU.
