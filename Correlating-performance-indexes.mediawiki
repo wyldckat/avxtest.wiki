@@ -91,6 +91,16 @@ These results compare only the summary results achieved with each CPU. The core 
 |2661
 | -
 | -
+|-
+|[[i5-6600-with-DDR4-at-2133-MHz.mediawiki#Summary|Intel i5 6600]]
+|14
+|4 (4)
+|25510.0
+|3895
+|27430.0 (20.0)
+|3598
+| -
+| -
 |}
 
 
@@ -162,3 +172,56 @@ The conclusion is still similar to the one available at [https://github.com/wyld
 * The index values from [http://www.cpubenchmark.net/cpu_list.php] give us an indication that the A10-7850K is roughly 1.10x the speed of the 1055T... but we got only 1.05 for these tests.
 * Using 2 versus 4 cores in the A10-7850K got us a 1.94 scale of performance, which seems to point out that there was a near linear scaling for the doubling of core counts.
 ** This seems to suggest that the memory bottleneck is what's not letting the 4 cores take fully advantage of their own internal capabilities. Optimization of memory accesses for this CPU is apparently extremely critical, which does remind me that this is also a ''must keep in mind'' for when using the GPU for calculations.
+
+
+== Correlating Lithography and i5-3450 vs i5-6600 ==
+
+{|
+! style="text-align:left;" | CPU model
+! Lithography (nm)
+! Real core count <br> (Logical count)
+! 1 core performance (ms)
+! 1 core Frequency (MHz)
+! All real cores <br> performance (std-dev) (ms)
+! All real cores <br> frequency (MHz)
+! All logical cores <br> performance (std-dev) (ms)
+! All logical cores <br> frequency (MHz)
+|-
+|[[i5-3470-with-DDR3-at-1600-MHz#Summary|Intel i5 3470]]
+|22
+|4 (4)
+|26580
+|3585
+|28110 (29.439) 
+|3393
+| -
+| -
+|-
+|Intel i5 3470 <br> 22nm scaled to 14nm = 0.64 on MHz <br> 0.82 expected on actual performance
+|14
+|4 (4)
+|26580 * 0.82 = 21795.6
+|3585 * 0.64 = 2294.4
+|28110 * 0.82 = 23050.2
+|3393 * 0.64 = 2171.5
+| -
+| -
+|-
+|[[i5-6600-with-DDR4-at-2133-MHz.mediawiki#Summary|Intel i5 6600]]
+|14
+|4 (4)
+|25510.0
+|3895
+|27430.0 (20.0)
+|3598
+| -
+| -
+|}
+
+What we get from these values:
+# The 0.82 factor for the speed up is based on the principle that the amplitude of the signal is reduced not by a factor of 14/22 = 0.64, but in fact 50% of that, namely: ((22+14)/2)/22 = 0.82
+# The 0.64 is what I would expect from a direct scale down, i.e. to be able to have the proportionally direct scaled down frequencies.
+# All signs point to the compiler and/or kernel not being optimized to the i5-6600 CPU, which is somewhat expectable, since we didn't use CentOS 7.1, nor Ubuntu/Fedora.
+#* The reason for this statement is that the 4 cores on the i5-6600 operated on the same frequency level as the i5-3450 with 1 core.
+# Nonetheless, the TDP is 65W vs 77W, which is is a ratio of power reduction down to 0.84, which is roughly on-par with the 0.82 estimate.
+#* Keep in mind that the i5-6600 is able to pull off 3900 vs 3600 MHz of the i5-3470, so it's natural that the ratio is at least a bit higher than 0.82.
