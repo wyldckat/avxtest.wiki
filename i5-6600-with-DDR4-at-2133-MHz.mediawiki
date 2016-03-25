@@ -1,0 +1,397 @@
+= Introduction =
+
+This page registers the performance achieved with the Intel i5-6600, sporting 2 DDR4 modules of 16 GB each at 2133 MHz. The machine used is part of [http://www.bluecape.com.pt blueCAPE's IT pool].
+
+;Notes
+: The use of <tt>mpirun</tt> is merely as a helper application. The <tt>avxtest*</tt> binaries are not running cooperatively.
+: Keep in mind that these results are not statistically balanced, since they are the result after a single run.
+
+
+= Runtimes on CentOS 6.7 x86_64 =
+
+These were executed on CentOS 6.7 x86_64, using custom build of GCC 4.8.4. Built with the native options:
+
+    g++ -O3 -march=native avxtest.cpp -o avxtest
+    g++ -O3 -march=native avxtest64.cpp -o avxtest64
+
+== 1 core ==
+
+;32-bit:
+
+   ./avxtest
+
+* x86:
+** Time taken (ms): 25350.0
+
+* AVX:
+** Time taken (ms): 3030.0
+
+;64-bit:
+
+   ./avxtest64
+
+* x86_64: 
+** Time taken (ms): 25510.0
+
+* AVX:
+** Time taken (ms): 5960.0
+
+
+== 2 cores ==
+
+;32-bit:
+
+   mpirun -n 2 ./avxtest
+
+* x86:
+** Time taken (ms): 26170.0
+** Time taken (ms): 26170.0
+
+* AVX:
+** Time taken (ms): 3140.0
+** Time taken (ms): 3140.0
+
+;64-bit:
+
+   mpirun -n 2 ./avxtest64
+
+* x86_64: 
+** Time taken (ms): 26400.0
+** Time taken (ms): 26420.0
+
+* AVX:
+** Time taken (ms): 6170.0
+** Time taken (ms): 6170.0
+
+
+== 4 cores ==
+
+;32-bit:
+
+   mpirun -n 4 ./avxtest
+
+* x86:
+** Time taken (ms): 27400.0
+** Time taken (ms): 27400.0
+** Time taken (ms): 27390.0
+** Time taken (ms): 27400.0
+
+* AVX:
+** Time taken (ms): 3280.0
+** Time taken (ms): 3270.0
+** Time taken (ms): 3280.0
+** Time taken (ms): 3270.0
+
+;64-bit:
+
+   mpirun -n 4 ./avxtest64
+
+* x86_64: 
+** Time taken (ms): 27410.0
+** Time taken (ms): 27410.0
+** Time taken (ms): 27450.0
+** Time taken (ms): 27450.0
+
+* AVX:
+** Time taken (ms): 6470.0
+** Time taken (ms): 6440.0
+** Time taken (ms): 6460.0
+** Time taken (ms): 6450.0
+
+
+== Summary ==
+
+{|
+! style="text-align:left;" | Architecture/Mode
+! 1 core
+! 2 cores (std-dev)
+! 4 cores (std-dev)
+|-
+|x86 (ms)
+|25350.0
+|26170.0 (0.0)
+|27397.5 (4.33012701892)
+|-
+|x86_64 (ms)
+|25510.0
+|26410.0 (10.0)
+|27430.0 (20.0)
+|-
+|AVX float (ms)
+|3030.0
+|3140.0 (0.0)
+|3275.0 (5.0)
+|-
+|AVX double (ms)
+|5960.0
+|6170.0 (0.0)
+|6455.0 (11.1803398875)
+|-
+| -
+| -
+| -
+| -
+|-
+|Core frequency (MHz) <br>(<tt>cpufreq-aperf</tt>)
+|3895 (minimum 3862)
+|3796 (minimum 3763)
+|3598
+|-
+|downscale ratio (c1/cx)
+|1
+|1.026
+|1.083
+|-
+|x86
+|1
+|1.03234714004
+|1.08076923077
+|-
+|x86_64
+|1
+|1.03528028224
+|1.07526460212
+|-
+|AVX float
+|1
+|1.03630363036
+|1.08085808581
+|-
+|AVX double
+|1
+|1.03523489933
+|1.08305369128
+|}
+
+= Runtimes on Windows 7 =
+
+These were executed on MSYS2 x86_64, using MinGW64 and MSYS2's GCC 5.3.0. Built with the native options:
+
+    g++ -O3 -march=native avxtest.cpp -o avxtest
+    g++ -O3 -march=native avxtest64.cpp -o avxtest64
+
+== 1 core ==
+
+;32-bit:
+
+   ./avxtest
+
+* x86:
+** Time taken (ms): 26271.0
+
+* AVX:
+** Time taken (ms): 2832.0
+
+;64-bit:
+
+   ./avxtest64
+
+* x86_64: 
+** Time taken (ms): 26697.0
+
+* AVX:
+** Time taken (ms): 6566.0
+
+
+== 2 cores ==
+
+;32-bit:
+
+   mpirun -n 2 ./avxtest
+
+* x86:
+** Time taken (ms): 26690.0
+** Time taken (ms): 26691.0
+
+* AVX:
+** Time taken (ms): 2891.0
+** Time taken (ms): 2891.0
+
+;64-bit:
+
+   mpirun -n 2 ./avxtest64
+
+* x86_64: 
+** Time taken (ms): 27141.0
+** Time taken (ms): 27143.0
+
+* AVX:
+** Time taken (ms): 6726.0
+** Time taken (ms): 6729.0
+
+
+== 4 cores ==
+
+;32-bit:
+
+   mpirun -n 4 ./avxtest
+
+* x86:
+** Time taken (ms): 27239.0
+** Time taken (ms): 27239.0
+** Time taken (ms): 27338.0
+** Time taken (ms): 27343.0
+
+* AVX:
+** Time taken (ms): 2932.0
+** Time taken (ms): 2934.0
+** Time taken (ms): 2931.0
+** Time taken (ms): 2932.0
+
+;64-bit:
+
+   mpirun -n 4 ./avxtest64
+
+* x86_64: 
+** Time taken (ms): 27617.0
+** Time taken (ms): 27624.0
+** Time taken (ms): 27630.0
+** Time taken (ms): 27650.0
+
+* AVX:
+** Time taken (ms): 6914.0
+** Time taken (ms): 6908.0
+** Time taken (ms): 6907.0
+** Time taken (ms): 6899.0
+
+
+== Summary ==
+
+{|
+! style="text-align:left;" | Architecture/Mode
+! 1 core
+! 2 cores (std-dev)
+! 4 cores (std-dev)
+|-
+|x86 (ms)
+|26271.0
+|26690.5 (0.5)
+|27289.75 (50.780778844)
+|-
+|x86_64 (ms)
+|26697.0
+|27142.0 (1.0)
+|27630.25 (12.2958326274)
+|-
+|AVX float (ms)
+|2832.0
+|2891.0 (0.0)
+|2932.25 (1.08972473589)
+|-
+|AVX double (ms)
+|6566.0
+|6727.5 (1.5)
+|6907.0 (5.33853912602)
+|-
+| -
+| -
+| -
+| -
+|-
+|Core frequency (MHz) <br>(used CPU-Z)
+|3800 (minimum 3700)
+|3700 (minimum 3600)
+|3600
+|-
+|downscale ratio (c1/cx)
+|1
+|1.027
+|1.056
+|-
+|x86
+|1
+|1.01596817784
+|1.03877850101
+|-
+|x86_64
+|1
+|1.01666853954
+|1.03495711129
+|-
+|AVX float
+|1
+|1.02083333333
+|1.0353990113
+|-
+|AVX double
+|1
+|1.02459640573
+|1.05193420652
+|}
+
+
+= Comparisons between Linux and Windows =
+
+
+{|
+! style="text-align:left;" | Architecture/Mode on Linux
+! 1 core
+! 2 cores (std-dev)
+! 4 cores (std-dev)
+|-
+|Core frequency (MHz) <br>(<tt>cpufreq-aperf</tt>)
+|3895 (minimum 3862)
+|3796 (minimum 3763)
+|3598
+|-
+|x86 (ms)
+|25350.0
+|26170.0 (0.0)
+|27397.5 (4.33012701892)
+|-
+|x86_64 (ms)
+|25510.0
+|26410.0 (10.0)
+|27430.0 (20.0)
+|-
+|AVX float (ms)
+|3030.0
+|3140.0 (0.0)
+|3275.0 (5.0)
+|-
+|AVX double (ms)
+|5960.0
+|6170.0 (0.0)
+|6455.0 (11.1803398875)
+|-
+| -
+| -
+| -
+| -
+|-
+! style="text-align:left;" | Architecture/Mode on Windows 7
+! 1 core
+! 2 cores (std-dev)
+! 4 cores (std-dev)
+|-
+|Core frequency (MHz) <br>(used CPU-Z)
+|3800 (minimum 3700)
+|3700 (minimum 3600)
+|3600
+|-
+|x86 (ms)
+|26271.0
+|26690.5 (0.5)
+|27289.75 (50.780778844)
+|-
+|x86_64 (ms)
+|26697.0
+|27142.0 (1.0)
+|27630.25 (12.2958326274)
+|-
+|AVX float (ms)
+|2832.0
+|2891.0 (0.0)
+|2932.25 (1.08972473589)
+|-
+|AVX double (ms)
+|6566.0
+|6727.5 (1.5)
+|6907.0 (5.33853912602)
+|}
+
+
+= Inferences =
+
+'''TODO'''
+
