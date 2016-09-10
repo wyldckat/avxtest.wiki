@@ -207,7 +207,7 @@ The conclusion is still similar to the one available at [https://github.com/wyld
 | -
 | -
 |-
-|[[i5-6600-with-DDR4-at-2133-MHz.mediawiki#Summary|Intel i5 6600]]
+|[[i5-6600-with-DDR4-at-2133-MHz#Summary|Intel i5 6600]]
 |14
 |4 (4)
 |25510.0
