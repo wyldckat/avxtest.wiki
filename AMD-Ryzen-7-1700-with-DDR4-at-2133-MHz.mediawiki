@@ -1,6 +1,6 @@
 = Introduction =
 
-This page registers the performance achieved with the AMD Ryzen 7 1700, sporting 2 DDR4 modules of 16GB in total, each module clocked at 2133 MHz, although they can go up to 2666 MHz. In addition, the motherboard ASUS PRIME X370-PRO. The machine used was built and lent by P. Beirão.
+This page registers the performance achieved with the AMD Ryzen 7 1700, sporting 2 DDR4 modules of 16GB in total, each module clocked at 2133 MHz, although they can go up to 2666 MHz. In addition, the motherboard ASUS PRIME X370-PRO, the stock cooler was used and default frequencies were left as automatically defined. The machine used was built and lent by P. Beirão.
 
 ;Notes
 : HyperThreading was turned on in the BIOS settings.
@@ -10,7 +10,7 @@ This page registers the performance achieved with the AMD Ryzen 7 1700, sporting
 
 = Runtimes =
 
-These were executed on Windows 10 x64, using the MSys2 stack in blueCFD-Core 2016-2. Built with the native options:
+These were executed on Windows 10 x64, using the MSys2 stack in blueCFD-Core 2016-2, namely GCC 5.3.0. Built with the native options:
 
     g++ -O3 -march=native avxtest.cpp -o avxtest
     g++ -O3 -march=native avxtest64.cpp -o avxtest64
@@ -616,5 +616,26 @@ These were executed on Windows 10 x64, using the MSys2 stack in blueCFD-Core 201
 
 = Inferences =
 
-'''TODO'''
+Before going to specific inferences, there a few details to keep in mind:
+# The Ryzen 7 1700 is designed to work at 3.0 GHz as a base frequency and should be able to reach a maximum of 3.7GHz. 
+#* Therefore, expect a scale down with the CPU speed of a 3.7/3.0 GHz ratio = 1.23(3).
+# However, Windows 10 Task Manager roughly indicated the frequencies listed on the previous table.
+# It's possible that it could not reach higher frequencies either due to the stock cooling or because logical core affinity was not defined when running the applications.
+# This CPU only has 2 memory channels, even though this isn't very relevant to the application being used, since the matrices are relatively small.
 
+Inferences:
+# 32-bit runs either at a similar speed or worse speed than 64-bit runs, at least when not using AVX.
+# It's not clear why there was some slowdown when using more cores, but it's possible that the Task Manager did not accurately reported the CPU frequency, if the cores are automatically sped up internally and not reported to the OS, given that all types of calculations slowed down as more cores were used... although it could also have been due to not using affinity locking for each application.
+# There is a very interesting result regarding the normal calculations (non-AVX), when using the pseudo-hyperthreads, using all 16 logical cores gave a reduction of around 25% in speed per core... which compared to the:
+## [[A10-7850K-with-DDR3-at-2133-MHz|A10 7850K with DDR3 at 2133 MHz]] had only had a reduction of 5%, when it used all 4 logical cores, out of the 2 core modules;
+## [[i7-2600K-with-DDR3-1600-MHz|i7 2600K with DDR3 1600 MHz]] had 55% slow down, when using all 8 logical cores out of 4 real cores.
+#* Which means that the Ryzen 7 HT'ish mechanism is more efficient than Intel's, and apparently it is as efficient as the A10's architecture... at least when not using AVX.
+# When looking at the AVX performance and how it scales with other CPUs, it does seem to downscale with CPU frequency when using the real cores, but the performance when using all 16 logical cores seems a bit strange, although it did fair better than the old [[i7-2600K-with-DDR3-1600-MHz|i7 2600K with DDR3 1600 MHz]].
+# When comparing the non-AVX performance and how it faired against the other tests on this wiki, it's easiest to compare to the [[E5-2680v2-with-DDR3-1600--MHz|E5 2680v2 with DDR3 1600 MHz]], given the similar frequencies and high core count:
+## Comparing using only 8 cores, the Ryzen 7 1700 is a bit slower than the E5 2680v2, although using all logical cores on the AMD gave a ratio of ~2.8 seconds/core at non-AVX 64-bit versus 3.1 on the Intel... but this isn't exactly fair, since Hyperthreading wasn't turned on the tested E5 2680v2.
+## Although doing the same comparison for AVX, the E5 2680v2 beats on whichever comparison of cores... although with 1 core, the performance is similar for 64-bit AVX.
+
+= A few conclusions =
+
+* Overall, it could be said in favour of the Ryzen 7 1700, is that it is somewhat comparable to the E5 2680v2 in CPU performance, while selling for a fraction of the cost: around 300 USD versus 1700 USD.
+* The non-AVX performance and scale down with CPU speed is fairly interesting, given that the same does not happen on many of the Intel's HyperThreading implementations, such as the [[i7-950-with-DDR3-1333-MHz|i7 950 with DDR3 1333 MHz]].
