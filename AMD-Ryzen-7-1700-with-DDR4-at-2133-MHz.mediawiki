@@ -639,3 +639,4 @@ Inferences:
 
 * Overall, it could be said in favour of the Ryzen 7 1700, is that it is somewhat comparable to the E5 2680v2 in CPU performance, while selling for a fraction of the cost: around 300 USD versus 1700 USD.
 * The non-AVX performance and scale down with CPU speed is fairly interesting, given that the same does not happen on many of the Intel's HyperThreading implementations, such as the [[i7-950-with-DDR3-1333-MHz|i7 950 with DDR3 1333 MHz]].
+* The traditional FPU is not shared between cores, but the AVX is shared between each core pair. This is one of the reasons why it is similar to HyperThreading and yet it performs better when used in regular FPU operations.
